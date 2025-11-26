@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+<head><title>Longest Route</title></head>
+<body>
+  <h2>Question 2 — Longest Outgoing Route</h2>
+  <form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Find</button>
+  </form>
+
+  {% if longest %}
+    <h3>Result</h3>
+    <p>{{ longest.origin }} → {{ longest.destination }} (position: {{ longest.position }}, duration: {{ longest.duration }})</p>
+  {% endif %}
+  <p><a href="{% url 'flight_routes:add_route' %}">Add route</a></p>
+</body>
+</html>

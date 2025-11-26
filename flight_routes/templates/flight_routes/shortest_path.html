@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><title>Shortest Path</title></head>
+<body>
+  <h2>Question 3 — Shortest Path Between Two Airports</h2>
+  <form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Find</button>
+  </form>
+
+  {% if result %}
+    {% if result.total %}
+      <h3>Result</h3>
+      <p>Total duration: {{ result.total }}</p>
+      <p>Path:</p>
+      <ol>
+        {% for a in result.path %}
+          <li>{{ a.code }}</li>
+        {% endfor %}
+      </ol>
+    {% else %}
+      <p>No path found between selected airports.</p>
+    {% endif %}
+  {% endif %}
+  <p><a href="{% url 'flight_routes:add_route' %}">Add route</a></p>
+</body>
+</html>

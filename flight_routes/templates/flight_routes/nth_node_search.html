@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head><title>Nth Node</title></head>
+<body>
+  <h2>Question 1 — Find Nth Left/Right Node</h2>
+  <form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Find</button>
+  </form>
+
+  {% if result is not None %}
+    <h3>Result</h3>
+    {% if result %}
+      <p>Airport: {{ result.code }}</p>
+    {% else %}
+      <p>No node found (path ended early).</p>
+    {% endif %}
+  {% endif %}
+  <p><a href="{% url 'flight_routes:add_route' %}">Add route</a></p>
+</body>
+</html>
